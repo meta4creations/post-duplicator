@@ -11,4 +11,4 @@ config.codekit3
 .npmrc
 .cursor/*
 .cursorrules/*
-/includes/mtphr-settings-git/
+/includes/mtphr-settings-git
