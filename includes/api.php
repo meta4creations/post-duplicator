@@ -362,7 +362,8 @@ function get_post_full_data( $request ) {
   $parent_post = null;
   if ( $post->post_parent && $post->post_parent > 0 ) {
     $parent = get_post( $post->post_parent );
-    if ( $parent ) {
+    // Only expose the parent's title if the current user is allowed to read it
+    if ( $parent && current_user_can( 'read_post', $parent->ID ) ) {
       $parent_post = array(
         'id' => $parent->ID,
         'title' => $parent->post_title,
