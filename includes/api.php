@@ -362,8 +362,20 @@ function get_post_full_data( $request ) {
   $parent_post = null;
   if ( $post->post_parent && $post->post_parent > 0 ) {
     $parent = get_post( $post->post_parent );
-    // Only expose the parent's title if the current user is allowed to read it
-    if ( $parent && current_user_can( 'read_post', $parent->ID ) ) {
+    // Only expose the parent's title when it is a valid parent for this post (same
+    // hierarchical post type, as selectedParentId requires) and the current user may
+    // edit it, or it is in a viewable post type and readable. read_post alone is not
+    // enough: for a published post in a non-public type (e.g. shop_coupon) core maps
+    // it to the plain 'read' capability.
+    if (
+      $parent &&
+      $parent->post_type === $post->post_type &&
+      is_post_type_hierarchical( $post->post_type ) &&
+      (
+        current_user_can( 'edit_post', $parent->ID ) ||
+        ( is_post_type_viewable( $parent->post_type ) && current_user_can( 'read_post', $parent->ID ) )
+      )
+    ) {
       $parent_post = array(
         'id' => $parent->ID,
         'title' => $parent->post_title,
