@@ -3,7 +3,7 @@ Contributors: metaphorcreations
 Tags: posts, post, duplicate, duplication
 Requires at least: 6.6
 Requires PHP: 7.4
-Tested up to: 7.1.4
+Tested up to: 7.2
 Stable tag: 3.0.20
 License: GPL2
 
@@ -314,7 +314,7 @@ Please report any security bugs found in the source code of this project through
 
 == Changelog ==
 
-= 3.0.20 [2026-12-04] =
+= 3.0.20 [2026-12-15] =
 * Security fix: the post data route only returns the parent post's title when the parent is the same hierarchical post type and the current user can edit it, or it is in a viewable post type and they can read it. Props AndrewN
 
 = 3.0.19 [2026-11-16] =
